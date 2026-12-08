@@ -3,7 +3,7 @@ module git.fogtype.com/nebel/apprize
 go 1.26.4
 
 require (
-	github.com/getkin/kin-openapi v0.153.0
+	github.com/getkin/kin-openapi v0.154.0
 	github.com/unraid/apprise-go v0.4.1
 	gopkg.in/yaml.v3 v3.0.1
 )
