@@ -12,7 +12,7 @@ jobs:
       - uses: https://github.com/actions/checkout@v6
         with:
           fetch-depth: 0
-      - uses: https://github.com/actions/setup-go@v6
+      - uses: https://github.com/actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version-file: go.mod
       - uses: https://github.com/docker/login-action@v4
