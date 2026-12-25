@@ -78,6 +78,7 @@ func (rr *responseRecorder) Flush() {
 }
 
 // requestLogMiddleware logs every request with method, path, status and duration.
+// The query string is left out because ?urls= carries notification credentials.
 func requestLogMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		start := time.Now()
@@ -87,7 +88,7 @@ func requestLogMiddleware(next http.Handler) http.Handler {
 		if status == 0 {
 			status = http.StatusOK
 		}
-		log.Printf("%s %s %d %s", r.Method, r.URL.RequestURI(), status, time.Since(start))
+		log.Printf("%s %s %d %s", r.Method, r.URL.EscapedPath(), status, time.Since(start))
 	})
 }
 
